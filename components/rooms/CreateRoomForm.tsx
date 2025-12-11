@@ -40,30 +40,25 @@ export const CreateRoomForm: React.FC = () => {
 
     setIsSubmitting(true);
 
-    // Mock room creation - in real app, this would be an API call
-    setTimeout(() => {
-      const newRoomId = Math.random().toString(36).substring(7);
-      const newRoom = {
-        id: newRoomId,
-        name: formData.name,
-        description: formData.description,
-        jamLink: formData.jamLink,
-        genre: formData.genre,
-        moods: formData.moods,
-        createdBy: "current-user", // In real app, this would be the authenticated user ID
-        creatorName: "You", // In real app, this would be the authenticated user's name
-        usersOnline: 1,
-        isFavorite: false,
-        createdAt: new Date(),
-      };
+    try {
+      const response = await fetch("/api/rooms/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
-      // Store the created room in localStorage
-      const existingRooms = JSON.parse(localStorage.getItem('createdRooms') || '[]');
-      existingRooms.push(newRoom);
-      localStorage.setItem('createdRooms', JSON.stringify(existingRooms));
+      if (!response.ok) {
+        throw new Error("Failed to create room");
+      }
 
-      router.push(`/rooms/${newRoomId}?created=true`);
-    }, 1000);
+      const room = await response.json();
+      router.push(`/rooms/${room.id}?created=true`);
+    } catch (error) {
+      console.error("Failed to create room:", error);
+      // Optional: Add toast error here
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -100,11 +95,10 @@ export const CreateRoomForm: React.FC = () => {
               key={genre}
               type="button"
               onClick={() => handleGenreSelect(genre)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                formData.genre === genre
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${formData.genre === genre
                   ? "bg-gray-950 text-white"
                   : "bg-gray-200 text-gray-900 hover:bg-gray-300"
-              }`}
+                }`}
             >
               {genre}
             </button>
@@ -122,11 +116,10 @@ export const CreateRoomForm: React.FC = () => {
               key={mood}
               type="button"
               onClick={() => handleMoodToggle(mood)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all border-2 ${
-                formData.moods.includes(mood)
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all border-2 ${formData.moods.includes(mood)
                   ? "bg-gray-50 border-gray-950 text-gray-950"
                   : "bg-white border-gray-200 text-gray-900 hover:border-gray-300"
-              }`}
+                }`}
             >
               {mood}
             </button>

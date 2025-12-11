@@ -13,7 +13,7 @@ export const Waveform: React.FC = () => {
         return (
           <motion.div
             key={bar}
-            className="w-1 bg-gray-300 rounded-full"
+            className="w-1 bg-accent-primary rounded-full"
             initial={{ height: 20 }}
             animate={{
               height: [20, height, 20],

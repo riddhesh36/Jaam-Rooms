@@ -15,7 +15,7 @@ export function useAuth() {
 
   const checkAuth = async () => {
     try {
-      const response = await fetch("/api/auth/me");
+      const response = await fetch("/api/auth/me", { cache: "no-store" });
       if (response.ok) {
         const userData = await response.json();
         setUser(userData);
@@ -40,9 +40,9 @@ export function useAuth() {
     setUser(null);
     localStorage.removeItem("onboardingData");
     // Redirect to home page - middleware will handle auth checking
-    window.location.href = "/";
+    window.location.href = "/api/auth/logout";
   };
-  
+
 
   return {
     isAuthenticated,

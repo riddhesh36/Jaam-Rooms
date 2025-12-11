@@ -33,13 +33,14 @@ export const NicknameStep: React.FC<NicknameStepProps> = ({
       className="space-y-6"
     >
       <div>
-        <h2 className="text-h2 font-semibold text-gray-950 mb-2">
+        <h2 className="text-h2 font-semibold text-gray-200 mb-2">
           What should we call you in the Jam rooms?
         </h2>
         <p className="text-body text-gray-400 mb-6">
           This is how other users will see you
         </p>
         <Input
+          className="text-gray-200 border-[#1E1E1E]"
           type="text"
           placeholder="Enter your nickname"
           value={value}
@@ -59,7 +60,7 @@ export const NicknameStep: React.FC<NicknameStepProps> = ({
         <button
           type="submit"
           disabled={!value.trim()}
-          className="px-6 py-3 bg-gray-950 text-white rounded-lg font-medium hover:bg-gray-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className=" bg-accent-primary px-6 py-3 text-white rounded-lg font-medium hover:bg-accent-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Next →
         </button>

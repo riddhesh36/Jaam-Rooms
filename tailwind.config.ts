@@ -9,20 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Grayscale palette
+        // Vibrant Dark Mode Palette
         gray: {
-          50: "#FFFFFF",
-          100: "#FAFAFA",
-          200: "#F5F5F5",
-          300: "#DCDCDC",
-          400: "#A1A1A1",
-          900: "#1C1C1C",
-          950: "#1A1A1A",
+          50: "#0A0A0A", // Main background (Deep Black)
+          100: "#121212", // Card background (Slightly lighter black)
+          200: "#1E1E1E", // Secondary background
+          300: "#2D2D2D", // Borders/Strokes
+          400: "#7A7A7A", // Subtext
+          500: "#A0A0A0", // Secondary text
+          900: "#FFFFFF", // Main Text (White)
+          950: "#FAFAFA", // Headings (Bright White)
         },
-        // Accent colors by genre
+        // Accent colors
         accent: {
+          primary: "#CCFF00", // Lime Green (Action buttons, highlights)
+          secondary: "#8A5EFF", // Vibrant Purple (Gradients, secondary actions)
           chill: "#5E81FF",
-          party: "#FF4D6D",
+          party: "#CCFF00", // Replaced Party with Lime
           "hip-hop": "#FFD039",
           "lo-fi": "#8A5EFF",
         },
@@ -31,17 +34,19 @@ const config: Config = {
         sans: ["var(--font-manrope)", "sans-serif"],
       },
       fontSize: {
-        h1: ["48px", { lineHeight: "1.2", fontWeight: "600" }],
-        h2: ["32px", { lineHeight: "1.3", fontWeight: "600" }],
-        h3: ["20px", { lineHeight: "1.4", fontWeight: "500" }],
+        h1: ["64px", { lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.02em" }],
+        h2: ["40px", { lineHeight: "1.2", fontWeight: "700", letterSpacing: "-0.01em" }],
+        h3: ["24px", { lineHeight: "1.3", fontWeight: "600" }],
         body: ["16px", { lineHeight: "1.5", fontWeight: "400" }],
       },
       boxShadow: {
-        "04": "0 2px 8px rgba(0, 0, 0, 0.08)",
-        "card": "0 4px 16px rgba(0, 0, 0, 0.1)",
+        "04": "0 4px 12px rgba(0, 0, 0, 0.5)",
+        "card": "0 8px 32px rgba(0, 0, 0, 0.4)",
+        "glow": "0 0 20px rgba(204, 255, 0, 0.3)",
       },
       borderRadius: {
-        card: "12px",
+        card: "16px",
+        pill: "9999px",
       },
     },
   },

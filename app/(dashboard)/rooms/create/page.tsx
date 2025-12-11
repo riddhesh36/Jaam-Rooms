@@ -23,7 +23,7 @@ export default function CreateRoomPage() {
   }, [searchParams, router]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
+    <div className="min-h-screen flex flex-col bg-black">
       <Header />
       <main className="flex-1 max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
         <motion.div
@@ -31,7 +31,7 @@ export default function CreateRoomPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1 className="text-h1 font-semibold text-gray-950 mb-2">
+          <h1 className="text-h1 font-semibold text-white mb-2">
             Create a Room
           </h1>
           <p className="text-body text-gray-400 mb-8">

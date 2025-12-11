@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 
 export default function OnboardingPage() {
   const [showModal, setShowModal] = useState(false);
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated, loading, user } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -15,25 +15,19 @@ export default function OnboardingPage() {
       if (!isAuthenticated) {
         router.push("/login");
       } else {
-        // Check if user has already completed onboarding
-        const onboardingData = localStorage.getItem("onboardingData");
-        if (onboardingData) {
-          const data = JSON.parse(onboardingData);
-          if (data.hasSpotifyPremium) {
-            router.push("/dashboard");
-          } else {
-            router.push("/restricted");
-          }
+        // Check if user has already completed onboarding (via DB check from useAuth/me)
+        if (user?.hasCompletedOnboarding) {
+          router.push("/dashboard");
         } else {
           setShowModal(true);
         }
       }
     }
-  }, [isAuthenticated, loading, router]);
+  }, [isAuthenticated, loading, router, user]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <OnboardingModal isOpen={showModal} onClose={() => {}} />
+    <div className="min-h-screen flex items-center justify-center bg-black">
+      <OnboardingModal isOpen={showModal} onClose={() => { }} />
     </div>
   );
 }

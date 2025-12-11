@@ -31,13 +31,14 @@ export const NameStep: React.FC<NameStepProps> = ({
       className="space-y-6"
     >
       <div>
-        <h2 className="text-h2 font-semibold text-gray-950 mb-2">
+        <h2 className="text-h2 font-semibold text-gray-600 mb-2">
           What's your name?
         </h2>
         <p className="text-body text-gray-400 mb-6">
           We'd love to know what to call you
         </p>
         <Input
+          className="text-gray-600 border-[#1E1E1E]"
           type="text"
           placeholder="Enter your name"
           value={value}
@@ -50,7 +51,7 @@ export const NameStep: React.FC<NameStepProps> = ({
         <button
           type="submit"
           disabled={!value.trim()}
-          className="px-6 py-3 bg-gray-950 text-white rounded-lg font-medium hover:bg-gray-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-6 py-3 bg-gray-600 text-white rounded-lg font-medium hover:bg-gray-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Next →
         </button>

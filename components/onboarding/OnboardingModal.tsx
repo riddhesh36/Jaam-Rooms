@@ -37,10 +37,24 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
     }
   };
 
-  const handleComplete = () => {
-    // Store onboarding data (mock for now)
+  const handleComplete = async () => {
+    // Save to Database
+    try {
+      await fetch("/api/user/update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nickname: data.nickname,
+          name: data.name
+        }),
+      });
+    } catch (error) {
+      console.error("Failed to save nickname", error);
+    }
+
+    // Store onboarding data (local backup)
     localStorage.setItem("onboardingData", JSON.stringify(data));
-    
+
     if (data.hasSpotifyPremium) {
       router.push("/dashboard");
     } else {
@@ -56,9 +70,8 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
           {[1, 2, 3].map((s) => (
             <div
               key={s}
-              className={`h-2 flex-1 rounded-full ${
-                s <= step ? "bg-gray-950" : "bg-gray-200"
-              }`}
+              className={`h-2 flex-1 rounded-full ${s <= step ? "bg-gray-950" : "bg-gray-200"
+                }`}
             />
           ))}
         </div>

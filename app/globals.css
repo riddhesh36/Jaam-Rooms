@@ -3,18 +3,24 @@
 @tailwind utilities;
 
 :root {
-  /* Grayscale palette */
+  /* Vibrant Dark Palette */
   --color-white: #FFFFFF;
-  --color-gray-50: #FAFAFA;
-  --color-gray-100: #F5F5F5;
-  --color-gray-200: #DCDCDC;
-  --color-gray-300: #A1A1A1;
-  --color-gray-900: #1C1C1C;
-  --color-gray-950: #1A1A1A;
+  --color-black: #000000;
+  
+  --color-gray-50: #0A0A0A;
+  --color-gray-100: #121212;
+  --color-gray-200: #1E1E1E;
+  --color-gray-300: #2D2D2D;
+  --color-gray-400: #7A7A7A;
+  --color-gray-900: #FFFFFF;
+  --color-gray-950: #FAFAFA;
 
   /* Accent colors */
+  --color-accent-primary: #CCFF00; /* Lime */
+  --color-accent-secondary: #8A5EFF; /* Purple */
+  
   --color-accent-chill: #5E81FF;
-  --color-accent-party: #FF4D6D;
+  --color-accent-party: #CCFF00;
   --color-accent-hip-hop: #FFD039;
   --color-accent-lo-fi: #8A5EFF;
 

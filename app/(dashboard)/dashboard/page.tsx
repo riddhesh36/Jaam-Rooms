@@ -45,7 +45,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
+    <div className="min-h-screen flex flex-col bg-black">
       <Header />
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
         <motion.div
@@ -54,7 +54,7 @@ export default function DashboardPage() {
           transition={{ duration: 0.6 }}
           className="mb-8"
         >
-          <h1 className="text-h1 font-semibold text-gray-950 mb-2">
+          <h1 className="text-h1 font-semibold text-white mb-2">
             Your Jam Rooms
           </h1>
           <p className="text-body text-gray-400">
