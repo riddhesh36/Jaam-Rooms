@@ -35,8 +35,12 @@ export function useAuth() {
   };
 
   const logout = () => {
+    // Clear authentication state immediately
+    setIsAuthenticated(false);
+    setUser(null);
     localStorage.removeItem("onboardingData");
-    window.location.href = "/api/auth/logout";
+    // Redirect to home page - middleware will handle auth checking
+    window.location.href = "/";
   };
   
 

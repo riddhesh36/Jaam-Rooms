@@ -43,6 +43,25 @@ export const CreateRoomForm: React.FC = () => {
     // Mock room creation - in real app, this would be an API call
     setTimeout(() => {
       const newRoomId = Math.random().toString(36).substring(7);
+      const newRoom = {
+        id: newRoomId,
+        name: formData.name,
+        description: formData.description,
+        jamLink: formData.jamLink,
+        genre: formData.genre,
+        moods: formData.moods,
+        createdBy: "current-user", // In real app, this would be the authenticated user ID
+        creatorName: "You", // In real app, this would be the authenticated user's name
+        usersOnline: 1,
+        isFavorite: false,
+        createdAt: new Date(),
+      };
+
+      // Store the created room in localStorage
+      const existingRooms = JSON.parse(localStorage.getItem('createdRooms') || '[]');
+      existingRooms.push(newRoom);
+      localStorage.setItem('createdRooms', JSON.stringify(existingRooms));
+
       router.push(`/rooms/${newRoomId}?created=true`);
     }, 1000);
   };

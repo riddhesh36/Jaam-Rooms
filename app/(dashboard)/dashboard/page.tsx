@@ -1,21 +1,33 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { RoomsGrid } from "@/components/rooms/RoomsGrid";
 import { mockRooms } from "@/lib/mockData";
 import { motion } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
+import { Room } from "@/types";
 
 export default function DashboardPage() {
   const { isAuthenticated, loading } = useAuth();
   const router = useRouter();
+  const [rooms, setRooms] = useState<Room[]>([]);
 
   useEffect(() => {
     if (!loading && !isAuthenticated) {
       router.push("/login");
     }
+
+    // Load rooms from mock data and localStorage
+    const createdRooms = JSON.parse(localStorage.getItem('createdRooms') || '[]');
+    // Convert createdAt strings back to Date objects
+    const processedCreatedRooms = createdRooms.map((room: any) => ({
+      ...room,
+      createdAt: new Date(room.createdAt)
+    }));
+
+    setRooms([...mockRooms, ...processedCreatedRooms]);
   }, [isAuthenticated, loading, router]);
 
   if (loading) {
@@ -50,7 +62,7 @@ export default function DashboardPage() {
           </p>
         </motion.div>
 
-        <RoomsGrid rooms={mockRooms} />
+        <RoomsGrid rooms={rooms} />
       </main>
     </div>
   );

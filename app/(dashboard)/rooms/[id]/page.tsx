@@ -21,7 +21,21 @@ export default function RoomPage() {
       router.push("/login");
       return;
     }
-    const foundRoom = mockRooms.find((r) => r.id === id);
+
+    // Check mock rooms first
+    let foundRoom = mockRooms.find((r) => r.id === id);
+
+    // If not found in mock rooms, check localStorage for created rooms
+    if (!foundRoom) {
+      const createdRooms = JSON.parse(localStorage.getItem('createdRooms') || '[]');
+      foundRoom = createdRooms.find((r: Room) => r.id === id);
+
+      // Convert createdAt string back to Date object if found
+      if (foundRoom) {
+        foundRoom.createdAt = new Date(foundRoom.createdAt);
+      }
+    }
+
     setRoom(foundRoom || null);
   }, [id, isAuthenticated, loading, router]);
 
