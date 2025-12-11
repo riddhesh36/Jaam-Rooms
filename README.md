@@ -49,11 +49,7 @@ cp .env.local.example .env.local
 
 4. Fill in your Kinde credentials in `.env.local`:
 ```
-KINDE_SITE_URL=http://localhost:3000
-KINDE_POST_LOGOUT_REDIRECT_URL=http://localhost:3000
-KINDE_POST_LOGIN_REDIRECT_URL=http://localhost:3000/dashboard
-KINDE_CLIENT_ID=0ab2f56bd6bc47faa067515716be0eea
-KINDE_CLIENT_SECRET=hRjdUVLTevyu7HjrRSNVOxFUuTm31CU447TfWUlaYH21C7eb0i
+
 ```
 
 
